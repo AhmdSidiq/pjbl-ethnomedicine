@@ -1,9 +1,268 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+.nav-link {
+    @apply flex shrink-0 items-center gap-2 px-6 py-4 text-sm font-semibold text-white transition hover:bg-white/10;
+}
+/* =========================================================
+   SYNTAX MODEL - PERFECT CIRCLE
+========================================================= */
+
+.syntax-circle {
+    position: relative;
+    width: 1150px;
+    height: 1150px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: auto;
+}
+
+/* =========================
+   RING (panah melengkung)
+========================= */
+
+.syntax-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ring-arc {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+.ring-arc-1 {
+    stroke: #6cae32;
+}
+.ring-arc-2 {
+    stroke: #16a6a3;
+}
+.ring-arc-3 {
+    stroke: #f97316;
+}
+.ring-arc-4 {
+    stroke: #7560a8;
+}
+.ring-arc-5 {
+    stroke: #2167c5;
+}
+.ring-arc-6 {
+    stroke: #f2ad00;
+}
+.ring-arc-7 {
+    stroke: #2865c3;
+}
+
+/* =========================
+   CENTER
+========================= */
+
+.syntax-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 300px;
+    height: 300px;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: white;
+
+    border: 10px solid #e7f1df;
+
+    text-align: center;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+    z-index: 3;
+}
+
+/* =========================
+   STAGE CARD
+========================= */
+
+.syntax-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 250px;
+    min-height: 230px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    text-align: left;
+
+    border: 3px solid var(--stage-color);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy));
+
+    z-index: 4;
+}
+
+.syntax-stage:hover,
+.syntax-stage.selected,
+.syntax-stage.active {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.03);
+    z-index: 10;
+}
+
+.syntax-stage:focus-visible {
+    outline: 3px solid var(--stage-color);
+    outline-offset: 3px;
+}
+
+/* =========================
+   STAGE CONTENT
+========================= */
+
+.syntax-stage strong {
+    display: block;
+    padding-left: 48px;
+    min-height: 42px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #123f35;
+}
+
+.syntax-stage ul {
+    margin-top: 12px;
+    padding-left: 20px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #4b5563;
+    list-style: disc;
+}
+
+/* =========================
+   NUMBER
+========================= */
+
+.stage-number {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--stage-color);
+    color: white;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   CIRCLE POSITIONS
+   Pusat (575,575), radius kartu 380px,
+   sudut antar tahap 360/7 = 51.4286deg, mulai dari atas,
+   searah jarum jam.
+========================================================= */
+
+.stage-1 {
+    --stage-color: #6cae32;
+    --dx: 0px;
+    --dy: -380px;
+}
+.stage-2 {
+    --stage-color: #16a6a3;
+    --dx: 297.1px;
+    --dy: -236.9px;
+}
+.stage-3 {
+    --stage-color: #f97316;
+    --dx: 370.5px;
+    --dy: 84.6px;
+}
+.stage-4 {
+    --stage-color: #7560a8;
+    --dx: 164.9px;
+    --dy: 342.4px;
+}
+.stage-5 {
+    --stage-color: #2167c5;
+    --dx: -164.9px;
+    --dy: 342.4px;
+}
+.stage-6 {
+    --stage-color: #f2ad00;
+    --dx: -370.5px;
+    --dy: 84.6px;
+}
+.stage-7 {
+    --stage-color: #2865c3;
+    --dx: -297.1px;
+    --dy: -236.9px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+.mobile-stage {
+    width: 100%;
+    border-radius: 20px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid var(--stage-color);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.mobile-stage:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-stage:focus-visible {
+    outline: 3px solid var(--stage-color);
+    outline-offset: 3px;
+}
+
+.mobile-stage ul {
+    transition: 0.2s ease;
 }
