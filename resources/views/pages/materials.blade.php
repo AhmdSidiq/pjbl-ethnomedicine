@@ -16,242 +16,81 @@
             </h1>
 
             <p class="mt-5 text-base leading-7 text-gray-600">
-                Kumpulan bahan ajar yang digunakan dalam pembelajaran
+                Bahan ajar yang digunakan dalam pembelajaran
                 Project Based Learning berbasis etnomedisin.
             </p>
         </div>
 
-        {{-- Material List --}}
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
 
-            {{-- Material 1 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        {{-- PDF Card --}}
+        <div class="mt-12 overflow-hidden rounded-3xl border border-green-100 bg-white shadow-sm">
+
+            {{-- PDF Header --}}
+            <div class="flex flex-col gap-5 border-b border-gray-100 p-6 md:flex-row md:items-center md:justify-between">
+
                 <div class="flex items-start gap-5">
-
                     <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
                         📘
                     </div>
 
-                    <div class="flex-1">
+                    <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 01
+                            Bahan Ajar
                         </p>
 
                         <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Konsep Dasar Etnobotani
+                            Bahan Ajar PJBL-Ethnomedicine
                         </h2>
 
                         <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi pembelajaran mengenai konsep dasar etnobotani.
+                            Materi pembelajaran lengkap Project Based Learning berbasis etnomedisin.
                         </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
                     </div>
+                </div>
+
+
+                {{-- Action Buttons --}}
+                <div class="flex shrink-0 flex-wrap gap-3">
+
+                    {{-- Download --}}
+                    <a
+                        href="{{ asset('documents/bahan-ajar-pjbl-ethnomedicine.pdf') }}"
+                        download
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
+                    >
+                        <i class='bx bx-download text-lg'></i>
+                        Download PDF
+                    </a>
+
+                    {{-- Open New Tab --}}
+                    <a
+                        href="{{ asset('documents/bahan-ajar-pjbl-ethnomedicine.pdf') }}"
+                        target="_blank"
+                        class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#00483b] transition hover:bg-green-50"
+                    >
+                        <i class='bx bx-link-external text-lg'></i>
+                        Buka PDF
+                    </a>
 
                 </div>
+
             </div>
 
 
-            {{-- Material 2 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div class="flex items-start gap-5">
+            {{-- PDF Viewer --}}
+            <div class="bg-gray-100 p-4 md:p-6">
 
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
-                        📗
-                    </div>
+                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
 
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 02
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Langkah Penelitian dan Pengolahan Data Etnobotani
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi mengenai penelitian dan pengolahan data etnobotani.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
+                    <iframe
+                        src="{{ asset('documents/bahan-ajar-pjbl-ethnomedicine.pdf') }}"
+                        class="h-[700px] w-full md:h-[850px]"
+                        title="Bahan Ajar PJBL-Ethnomedicine"
+                    >
+                    </iframe>
 
                 </div>
-            </div>
 
-
-            {{-- Material 3 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div class="flex items-start gap-5">
-
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
-                        🌿
-                    </div>
-
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 03
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Jenis, Bagian yang Digunakan, dan Cara Pengolahan Tumbuhan Obat
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi mengenai tumbuhan obat dan pemanfaatannya.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-
-
-            {{-- Material 4 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div class="flex items-start gap-5">
-
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
-                        🩺
-                    </div>
-
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 04
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Antidiabetik
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi pembelajaran mengenai antidiabetik.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-
-
-            {{-- Material 5 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div class="flex items-start gap-5">
-
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl">
-                        🌱
-                    </div>
-
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 05
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Antimalaria
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi pembelajaran mengenai antimalaria.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-
-
-            {{-- Material 6 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div class="flex items-start gap-5">
-
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
-                        💊
-                    </div>
-
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 06
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Antihipertensi
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi pembelajaran mengenai antihipertensi.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-
-
-            {{-- Material 7 --}}
-            <div class="group rounded-3xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg md:col-span-2">
-                <div class="flex items-start gap-5">
-
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl">
-                        🌾
-                    </div>
-
-                    <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
-                            Bahan Ajar 07
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-black text-[#12483c]">
-                            Antifertilitas
-                        </h2>
-
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Materi pembelajaran mengenai antifertilitas.
-                        </p>
-
-                        <button
-                            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📄</span>
-                            Buka Materi
-                        </button>
-                    </div>
-
-                </div>
             </div>
 
         </div>

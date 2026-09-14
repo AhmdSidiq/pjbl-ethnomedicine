@@ -59,28 +59,75 @@
 
 
             {{-- User --}}
-            <div class="hidden items-center gap-3 border-l border-gray-200 pl-6 md:flex">
+            <div class="hidden items-center gap-3 pl-6 md:flex">
 
-                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-green-50 text-xl">
-                    🎓
-                </div>
+                @guest
 
-                <div class="leading-tight">
-                    <p class="text-xs text-gray-500">
-                        Selamat datang
-                    </p>
+                    <a
+                        href="{{ route('login') }}"
+                        class="rounded-lg px-4 py-2 text-sm font-semibold text-[#00483b] transition hover:bg-green-50"
+                    >
+                        Login
+                    </a>
 
-                    <p class="font-bold text-gray-800">
-                        Mahasiswa
-                    </p>
-                </div>
+                    <a
+                        href="{{ route('register') }}"
+                        class="rounded-lg bg-[#00483b] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#00382f]"
+                    >
+                        Register
+                    </a>
 
-                <span class="text-gray-600">
-                    ⌄
-                </span>
+                @else
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-full bg-green-50 text-xl">
+                        🎓
+                    </div>
+
+                    <div class="leading-tight">
+                        <p class="text-xs text-gray-500">Selamat datang</p>
+                        <p class="font-bold text-gray-800">
+                            {{ Auth::user()->name }}
+                        </p>
+                    </div>
+
+                    {{-- Dropdown --}}
+                    <div x-data="{ open: false }" class="relative">
+
+                        <button
+                            type="button"
+                            @click="open = !open"
+                            class="flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
+                        >
+                            <i class='bx bx-chevron-down text-xl'></i>
+                        </button>
+
+                        <div
+                            x-show="open"
+                            x-cloak
+                            @click.outside="open = false"
+                            x-transition
+                            class="absolute right-0 top-full z-[100] mt-2 w-44 rounded-xl border border-gray-100 bg-white p-2 shadow-lg"
+                        >
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+
+                                <button
+                                    type="submit"
+                                    class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-600"
+                                >
+                                    <i class='bx bx-log-out text-lg'></i>
+                                    Logout
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                @endguest
 
             </div>
 
+            </div>
         </div>
     </div>
 

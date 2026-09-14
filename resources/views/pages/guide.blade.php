@@ -171,6 +171,13 @@
 
     /* =========================================
        BOOK
+       Tinggi wrapper sekarang mengikuti tinggi layar (clamp),
+       bukan angka tetap, dan container/page mengikuti 100%
+       tinggi wrapper. Ini yang memperbaiki bagian bawah buku
+       yang terpotong: sebelumnya konfigurasi PageFlip boleh
+       merender hingga tinggi 800px, padahal .book-container
+       dikunci 700px lalu dipotong oleh overflow:hidden milik
+       .book-wrapper.
     ========================================= */
 
     .book-wrapper {
@@ -178,7 +185,8 @@
 
         width: 100%;
 
-        min-height: 760px;
+        height: clamp(560px, 86vh, 880px);
+        box-sizing: border-box;
 
         display: flex;
         align-items: center;
@@ -208,7 +216,7 @@
         width: 100%;
         max-width: 1200px;
 
-        height: 700px;
+        height: 100%;
 
         display: flex;
         justify-content: center;
@@ -236,6 +244,9 @@
     ========================================= */
 
     .book-page {
+        width: 100%;
+        height: 100%;
+
         background: #fff;
 
         overflow: hidden;
