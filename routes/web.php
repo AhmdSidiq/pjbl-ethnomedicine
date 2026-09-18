@@ -3,6 +3,9 @@
 // use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\SubmissionController;
+use App\Models\Submission;
+
 
 Route::get('/', function () {
     if (Auth::check() && Auth::user()->role === 'admin') {
@@ -37,8 +40,14 @@ Route::get('/video', function () {
 })->name('videos');
 
 Route::get('/lkm', function () {
-    return view('pages.lkm');
-})->name('lkm');
+    $submissions = Submission::where('user_id', Auth::id())
+        ->get()
+        ->keyBy('lkm_part');
+
+    return view('pages.lkm', [
+        'submissions' => $submissions,
+    ]);
+})->middleware('auth')->name('lkm');
 
 Route::get('/evaluasi', function () {
     return view('pages.evaluation');
@@ -47,6 +56,10 @@ Route::get('/evaluasi', function () {
 Route::get('/biografi', function () {
     return view('pages.researchers');
 })->name('researchers');
+
+Route::post('/lkm/{lkmPart}/submit', [SubmissionController::class, 'store'])
+    ->middleware('auth')
+    ->name('lkm.submit');
 
 Route::get('/search', function () {
     $query = request('q');

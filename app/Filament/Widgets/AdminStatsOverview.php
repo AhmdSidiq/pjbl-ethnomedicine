@@ -2,21 +2,29 @@
 
 namespace App\Filament\Widgets;
 
-use Filament\Widgets\StatsOverviewWidget as BaseWidget;
+use App\Models\Submission;
+use App\Models\User;
+use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class AdminStatsOverview extends BaseWidget
+class AdminStatsOverview extends StatsOverviewWidget
 {
     protected function getStats(): array
     {
+        $totalMahasiswa = User::where('role', 'mahasiswa')->count();
+
+        $totalLkm = 7;
+
+        $totalJawaban = Submission::count();
+
         return [
-            Stat::make('Mahasiswa', '0')
+            Stat::make('Mahasiswa', $totalMahasiswa)
                 ->description('Total mahasiswa terdaftar'),
 
-            Stat::make('LKM', '7')
+            Stat::make('LKM', $totalLkm)
                 ->description('Total LKM'),
 
-            Stat::make('Jawaban', '0')
+            Stat::make('Jawaban', $totalJawaban)
                 ->description('Total jawaban mahasiswa'),
         ];
     }

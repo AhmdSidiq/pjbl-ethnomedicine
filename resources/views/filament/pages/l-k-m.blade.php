@@ -125,7 +125,10 @@
                         Lembar Kerja Mahasiswa {{ $i }}
                     </div>
 
-                    <a href="#" class="lkm-button">
+                    <a
+                        href="{{ \App\Filament\Resources\Submissions\SubmissionResource::getUrl('index', ['lkm' => $i]) }}"
+                        class="lkm-button"
+                    >
                         <x-filament::icon
                             icon="heroicon-m-eye"
                             style="width: 16px; height: 16px;"
