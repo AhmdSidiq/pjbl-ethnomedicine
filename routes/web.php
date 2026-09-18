@@ -2,11 +2,12 @@
 
 // use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
-    if (auth()->check() && auth()->user()->isAdmin()) {
-        return redirect('/admin');
-    }
+    if (Auth::check() && Auth::user()->role === 'admin') {
+    return redirect('/admin');
+}
 
     return view('pages.home');
 })->name('home');
