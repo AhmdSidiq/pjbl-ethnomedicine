@@ -2,148 +2,403 @@
 
 @section('content')
 
-<section class="bg-gray-50 px-6 py-16 md:py-20">
-    <div class="mx-auto max-w-7xl">
+<div class="max-w-7xl mx-auto px-6 py-12">
 
-        {{-- Header --}}
-        <div class="max-w-3xl">
-            <p class="text-sm font-bold uppercase tracking-widest text-green-600">
-                Evaluasi
-            </p>
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">
+            Evaluasi Soal
+        </h1>
 
-            <h1 class="mt-3 text-4xl font-black leading-tight text-[#12483c] md:text-5xl">
-                Evaluasi Pembelajaran
-            </h1>
+        <p class="mt-2 text-gray-600">
+            Silakan pilih evaluasi yang ingin dikerjakan.
+        </p>
+    </div>
 
-            <p class="mt-5 text-base leading-7 text-gray-600">
-                Pilih jenis evaluasi yang ingin dikerjakan untuk mengukur
-                keterampilan dan kemampuan dalam proses pembelajaran.
-            </p>
-        </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
+        {{-- Keterampilan Berpikir Kreatif --}}
+        @php
+            $creativeSubmission = $submissions->get('creative_thinking');
+        @endphp
 
-        {{-- Evaluation Cards --}}
-        <div class="mt-12 grid gap-7 md:grid-cols-2">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
 
-            {{-- Creative Thinking --}}
-            <div class="group overflow-hidden rounded-3xl border border-green-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-
-                <div class="flex h-52 items-center justify-center bg-[#e4f1dc]">
-                    <div class="flex h-24 w-24 items-center justify-center rounded-full bg-[#6cae32] text-5xl shadow-lg">
-                        💡
-                    </div>
-                </div>
-
-                <div class="p-7">
-
-                    <p class="text-xs font-bold uppercase tracking-widest text-green-600">
-                        Evaluasi 01
-                    </p>
-
-                    <h2 class="mt-2 text-2xl font-black leading-tight text-[#12483c]">
-                        Soal Keterampilan Berpikir Kreatif
-                    </h2>
-
-                    <p class="mt-4 text-sm leading-7 text-gray-500">
-                        Evaluasi untuk mengukur keterampilan berpikir kreatif
-                        dalam proses pembelajaran PJBL-Ethnomedicine.
-                    </p>
-
-                    <div class="mt-6 flex flex-wrap gap-3">
-
-                        <button
-                            class="inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📝</span>
-                            Kerjakan Soal
-                        </button>
-
-                        <button
-                            class="inline-flex items-center gap-2 rounded-xl border border-[#00483b] px-5 py-3 text-sm font-semibold text-[#00483b] transition hover:bg-green-50"
-                        >
-                            <span>📄</span>
-                            Lihat Soal
-                        </button>
-
-                    </div>
-
-                </div>
+            <div class="w-12 h-12 rounded-xl bg-green-100
+                        flex items-center justify-center
+                        text-green-700 font-bold">
+                01
             </div>
 
+            <h2 class="mt-5 text-xl font-bold text-gray-900">
+                Soal Keterampilan Berpikir Kreatif
+            </h2>
 
-            {{-- Scientific Literacy --}}
-            <div class="group overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+                Evaluasi keterampilan berpikir kreatif mahasiswa.
+            </p>
 
-                <div class="flex h-52 items-center justify-center bg-[#e3edf9]">
-                    <div class="flex h-24 w-24 items-center justify-center rounded-full bg-[#2167c5] text-5xl shadow-lg">
-                        🔬
-                    </div>
-                </div>
+            <div class="mt-6 flex flex-wrap gap-3">
 
-                <div class="p-7">
+                <a
+                    href="{{ asset('documents/evaluation/soal-keterampilan-berpikir-kreatif.pdf') }}"
+                    target="_blank"
+                    class="inline-flex items-center rounded-lg
+                           bg-green-700 px-4 py-2.5
+                           text-sm font-semibold text-white
+                           hover:bg-green-800"
+                >
+                    Lihat Soal
+                </a>
 
-                    <p class="text-xs font-bold uppercase tracking-widest text-blue-600">
-                        Evaluasi 02
-                    </p>
+                @if ($creativeSubmission)
 
-                    <h2 class="mt-2 text-2xl font-black leading-tight text-[#12483c]">
-                        Soal Kemampuan Literasi Sains
-                    </h2>
+                    <a
+                        href="{{ $creativeSubmission->file_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center rounded-lg
+                               border border-gray-300 px-4 py-2.5
+                               text-sm font-semibold text-gray-700
+                               hover:bg-gray-50"
+                    >
+                        Lihat Jawaban
+                    </a>
 
-                    <p class="mt-4 text-sm leading-7 text-gray-500">
-                        Evaluasi untuk mengukur kemampuan literasi sains
-                        dalam proses pembelajaran PJBL-Ethnomedicine.
-                    </p>
+                    <button
+                        type="button"
+                        data-evaluation-type="creative_thinking"
+                        class="evaluation-submit-button inline-flex items-center
+                               rounded-lg border border-green-700
+                               px-4 py-2.5 text-sm font-semibold
+                               text-green-700 hover:bg-green-50"
+                    >
+                        Ganti Link
+                    </button>
 
-                    <div class="mt-6 flex flex-wrap gap-3">
+                @else
 
-                        <button
-                            class="inline-flex items-center gap-2 rounded-xl bg-[#00483b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#063b31]"
-                        >
-                            <span>📝</span>
-                            Kerjakan Soal
-                        </button>
+                    <button
+                        type="button"
+                        data-evaluation-type="creative_thinking"
+                        class="evaluation-submit-button inline-flex items-center
+                               rounded-lg border border-green-700
+                               px-4 py-2.5 text-sm font-semibold
+                               text-green-700 hover:bg-green-50"
+                    >
+                        Kumpulkan Jawaban
+                    </button>
 
-                        <button
-                            class="inline-flex items-center gap-2 rounded-xl border border-[#00483b] px-5 py-3 text-sm font-semibold text-[#00483b] transition hover:bg-green-50"
-                        >
-                            <span>📄</span>
-                            Lihat Soal
-                        </button>
+                @endif
 
-                    </div>
-
-                </div>
             </div>
+
+            @if ($creativeSubmission)
+                <div class="mt-4 text-sm font-medium text-green-700">
+                    ✓ Sudah Dikumpulkan
+                </div>
+            @else
+                <div class="mt-4 text-sm text-gray-500">
+                    ○ Belum Dikumpulkan
+                </div>
+            @endif
 
         </div>
 
 
-        {{-- Submission Information --}}
-        <div class="mt-10 rounded-3xl border border-green-100 bg-white p-6 shadow-sm md:p-8">
+        {{-- Literasi Sains --}}
+        @php
+            $scienceSubmission = $submissions->get('scientific_literacy');
+        @endphp
 
-            <div class="flex flex-col gap-4 md:flex-row md:items-start">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
 
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-xl">
-                    ℹ️
-                </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100
+                        flex items-center justify-center
+                        text-blue-700 font-bold">
+                02
+            </div>
 
-                <div>
-                    <h3 class="text-lg font-black text-[#12483c]">
-                        Pengumpulan Jawaban
-                    </h3>
+            <h2 class="mt-5 text-xl font-bold text-gray-900">
+                Soal Kemampuan Literasi Sains
+            </h2>
 
-                    <p class="mt-2 text-sm leading-7 text-gray-600">
-                        Setelah menyelesaikan evaluasi, mahasiswa dapat
-                        mengumpulkan hasil pengerjaan untuk diperiksa.
-                    </p>
-                </div>
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+                Evaluasi kemampuan literasi sains mahasiswa.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+
+                <a
+                    href="{{ asset('documents/evaluation/soal-kemampuan-literasi-sains.pdf') }}"
+                    target="_blank"
+                    class="inline-flex items-center rounded-lg
+                           bg-blue-700 px-4 py-2.5
+                           text-sm font-semibold text-white
+                           hover:bg-blue-800"
+                >
+                    Lihat Soal
+                </a>
+
+                @if ($scienceSubmission)
+
+                    <a
+                        href="{{ $scienceSubmission->file_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center rounded-lg
+                               border border-gray-300 px-4 py-2.5
+                               text-sm font-semibold text-gray-700
+                               hover:bg-gray-50"
+                    >
+                        Lihat Jawaban
+                    </a>
+
+                    <button
+                        type="button"
+                        data-evaluation-type="scientific_literacy"
+                        class="evaluation-submit-button inline-flex items-center
+                               rounded-lg border border-blue-700
+                               px-4 py-2.5 text-sm font-semibold
+                               text-blue-700 hover:bg-blue-50"
+                    >
+                        Ganti Link
+                    </button>
+
+                @else
+
+                    <button
+                        type="button"
+                        data-evaluation-type="scientific_literacy"
+                        class="evaluation-submit-button inline-flex items-center
+                               rounded-lg border border-blue-700
+                               px-4 py-2.5 text-sm font-semibold
+                               text-blue-700 hover:bg-blue-50"
+                    >
+                        Kumpulkan Jawaban
+                    </button>
+
+                @endif
 
             </div>
+
+            @if ($scienceSubmission)
+                <div class="mt-4 text-sm font-medium text-green-700">
+                    ✓ Sudah Dikumpulkan
+                </div>
+            @else
+                <div class="mt-4 text-sm text-gray-500">
+                    ○ Belum Dikumpulkan
+                </div>
+            @endif
 
         </div>
 
     </div>
-</section>
+
+</div>
+
+
+{{-- Modal --}}
+<div
+    id="evaluationModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center
+           bg-black/50 px-4"
+>
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+
+        <div class="flex items-start justify-between">
+
+            <div>
+                <h3 class="text-xl font-bold text-gray-900">
+                    Kumpulkan Jawaban
+                </h3>
+
+                <p class="mt-1 text-sm text-gray-500">
+                    Upload jawaban ke Google Drive terlebih dahulu.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="closeEvaluationModal"
+                class="text-2xl text-gray-400 hover:text-gray-600"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">
+
+            <p class="font-semibold">
+                Cara mengumpulkan:
+            </p>
+
+            <ol class="mt-2 list-decimal space-y-1 pl-5">
+                <li>Upload jawaban ke Google Drive.</li>
+                <li>
+                    Atur akses menjadi
+                    <strong>Anyone with the link → Viewer</strong>.
+                </li>
+                <li>Copy link Google Drive.</li>
+                <li>Paste link tersebut di bawah.</li>
+            </ol>
+
+        </div>
+
+        <form
+            id="evaluationForm"
+            method="POST"
+            class="mt-5"
+        >
+
+            @csrf
+
+            <label
+                for="evaluationFileUrl"
+                class="block text-sm font-medium text-gray-700"
+            >
+                Link Google Drive
+            </label>
+
+            <input
+                type="url"
+                id="evaluationFileUrl"
+                name="file_url"
+                class="mt-2 w-full rounded-lg border border-gray-300
+                       px-4 py-3 text-sm outline-none
+                       focus:border-green-600 focus:ring-2
+                       focus:ring-green-100"
+                placeholder="https://drive.google.com/..."
+                required
+            >
+
+            <p
+                id="evaluationUrlError"
+                class="mt-2 hidden text-sm text-red-600"
+            >
+                Link harus berasal dari Google Drive.
+            </p>
+
+            <div class="mt-6 flex justify-end gap-3">
+
+                <button
+                    type="button"
+                    id="cancelEvaluationModal"
+                    class="rounded-lg border border-gray-300
+                           px-4 py-2.5 text-sm font-semibold
+                           text-gray-700 hover:bg-gray-50"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="submit"
+                    id="submitEvaluationButton"
+                    disabled
+                    class="rounded-lg bg-green-700 px-4 py-2.5
+                           text-sm font-semibold text-white
+                           disabled:cursor-not-allowed
+                           disabled:opacity-50"
+                >
+                    Kumpulkan
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const modal = document.getElementById('evaluationModal');
+    const form = document.getElementById('evaluationForm');
+    const input = document.getElementById('evaluationFileUrl');
+    const error = document.getElementById('evaluationUrlError');
+    const submitButton = document.getElementById('submitEvaluationButton');
+
+    function openModal(type) {
+        form.action = `/evaluasi/${type}/submit`;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        input.value = '';
+        submitButton.disabled = true;
+        error.classList.add('hidden');
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.evaluation-submit-button')
+        .forEach(function (button) {
+
+            button.addEventListener('click', function () {
+                openModal(this.dataset.evaluationType);
+            });
+
+        });
+
+    document.getElementById('closeEvaluationModal')
+        .addEventListener('click', closeModal);
+
+    document.getElementById('cancelEvaluationModal')
+        .addEventListener('click', closeModal);
+
+    input.addEventListener('input', function () {
+
+        const value = this.value.trim();
+
+        const valid =
+            value.startsWith('https://drive.google.com/');
+
+        submitButton.disabled = !valid;
+
+        if (value.length > 0 && !valid) {
+            error.classList.remove('hidden');
+        } else {
+            error.classList.add('hidden');
+        }
+
+    });
+
+});
+
+</script>
+
+@if (session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: 'Jawaban evaluasi berhasil dikumpulkan.',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#00a884'
+            });
+        });
+    </script>
+@endif
+
+@if ($errors->any())
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: 'Link Google Drive tidak valid.',
+                confirmButtonText: 'OK'
+            });
+        });
+    </script>
+@endif
 
 @endsection

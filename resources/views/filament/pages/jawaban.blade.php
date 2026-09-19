@@ -79,8 +79,8 @@
         .answer-status {
             padding: 6px 10px;
             border-radius: 999px;
-            background: rgba(156, 163, 175, 0.12);
-            color: #9ca3af;
+            background: rgba(0, 184, 148, 0.12);
+            color: #00b894;
             font-size: 12px;
             font-weight: 600;
         }
@@ -102,7 +102,15 @@
             background: #009374;
         }
 
-        @media (max-width: 700px) {
+        .answer-button.secondary {
+            background: #27272a;
+        }
+
+        .answer-button.secondary:hover {
+            background: #3f3f46;
+        }
+
+        @media (max-width: 900px) {
             .answer-card {
                 align-items: flex-start;
                 flex-direction: column;
@@ -110,20 +118,40 @@
 
             .answer-meta {
                 width: 100%;
-                justify-content: space-between;
+                flex-wrap: wrap;
             }
         }
     </style>
 
+
+    @php
+        $creativeCount = \App\Models\EvaluationSubmission::where(
+            'evaluation_type',
+            'creative_thinking'
+        )->count();
+
+        $scienceCount = \App\Models\EvaluationSubmission::where(
+            'evaluation_type',
+            'scientific_literacy'
+        )->count();
+    @endphp
+
+
     <div class="answer-page">
 
         <div class="answer-header">
+
             <p>
-                Daftar hasil pengerjaan soal mahasiswa.
+                Kelola soal evaluasi dan lihat jawaban mahasiswa.
             </p>
+
         </div>
 
+
         <div class="answer-list">
+
+
+            {{-- KETERAMPILAN BERPIKIR KREATIF --}}
 
             <div class="answer-card">
 
@@ -137,36 +165,64 @@
                     </div>
 
                     <div>
+
                         <div class="answer-title">
                             Keterampilan Berpikir Kreatif
                         </div>
 
                         <div class="answer-subtitle">
-                            Belum ada jawaban mahasiswa
+                            {{ $creativeCount }} mahasiswa telah mengumpulkan jawaban
                         </div>
+
                     </div>
 
                 </div>
 
+
                 <div class="answer-meta">
 
                     <span class="answer-status">
-                        Belum ada
+                        {{ $creativeCount }} Jawaban
                     </span>
 
-                    <a href="#" class="answer-button">
+
+                    <a
+                        href="{{ asset('documents/evaluation/soal-keterampilan-berpikir-kreatif.pdf') }}"
+                        target="_blank"
+                        class="answer-button secondary"
+                    >
+
+                        <x-filament::icon
+                            icon="heroicon-m-document-text"
+                            style="width: 16px; height: 16px;"
+                        />
+
+                        Lihat Soal
+
+                    </a>
+
+
+                    <a
+                        href="{{ \App\Filament\Resources\EvaluationSubmissions\EvaluationSubmissionResource::getUrl('index', ['type' => 'creative_thinking']) }}"
+                        class="answer-button"
+                    >
+
                         <x-filament::icon
                             icon="heroicon-m-eye"
                             style="width: 16px; height: 16px;"
                         />
 
-                        Lihat
+                        Lihat Jawaban
+
                     </a>
 
                 </div>
 
             </div>
 
+
+
+            {{-- KEMAMPUAN LITERASI SAINS --}}
 
             <div class="answer-card">
 
@@ -180,30 +236,55 @@
                     </div>
 
                     <div>
+
                         <div class="answer-title">
                             Kemampuan Literasi Sains
                         </div>
 
                         <div class="answer-subtitle">
-                            Belum ada jawaban mahasiswa
+                            {{ $scienceCount }} mahasiswa telah mengumpulkan jawaban
                         </div>
+
                     </div>
 
                 </div>
 
+
                 <div class="answer-meta">
 
                     <span class="answer-status">
-                        Belum ada
+                        {{ $scienceCount }} Jawaban
                     </span>
 
-                    <a href="#" class="answer-button">
+
+                    <a
+                        href="{{ asset('documents/evaluation/soal-kemampuan-literasi-sains.pdf') }}"
+                        target="_blank"
+                        class="answer-button secondary"
+                    >
+
+                        <x-filament::icon
+                            icon="heroicon-m-document-text"
+                            style="width: 16px; height: 16px;"
+                        />
+
+                        Lihat Soal
+
+                    </a>
+
+
+                    <a
+                        href="{{ \App\Filament\Resources\EvaluationSubmissions\EvaluationSubmissionResource::getUrl('index', ['type' => 'scientific_literacy']) }}"
+                        class="answer-button"
+                    >
+
                         <x-filament::icon
                             icon="heroicon-m-eye"
                             style="width: 16px; height: 16px;"
                         />
 
-                        Lihat
+                        Lihat Jawaban
+
                     </a>
 
                 </div>

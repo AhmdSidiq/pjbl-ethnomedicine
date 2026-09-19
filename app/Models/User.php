@@ -12,6 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Submission;
+use App\Models\EvaluationSubmission;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 
@@ -58,5 +59,10 @@ class User extends Authenticatable implements FilamentUser
     public function submissions(): HasMany
     {
         return $this->hasMany(Submission::class);
+    }
+
+    public function evaluationSubmissions(): HasMany
+    {
+        return $this->hasMany(EvaluationSubmission::class);
     }
 }

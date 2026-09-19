@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\SubmissionController;
 use App\Models\Submission;
+use App\Models\EvaluationSubmission;
+use App\Http\Controllers\EvaluationSubmissionController;
 
 
 Route::get('/', function () {
@@ -50,7 +52,17 @@ Route::get('/lkm', function () {
 })->middleware('auth')->name('lkm');
 
 Route::get('/evaluasi', function () {
-    return view('pages.evaluation');
+    $submissions = collect();
+
+    if (Auth::check()) {
+        $submissions = EvaluationSubmission::where('user_id', Auth::id())
+            ->get()
+            ->keyBy('evaluation_type');
+    }
+
+    return view('pages.evaluation', [
+        'submissions' => $submissions,
+    ]);
 })->name('evaluation');
 
 Route::get('/biografi', function () {
@@ -60,6 +72,11 @@ Route::get('/biografi', function () {
 Route::post('/lkm/{lkmPart}/submit', [SubmissionController::class, 'store'])
     ->middleware('auth')
     ->name('lkm.submit');
+
+Route::post(
+    '/evaluasi/{evaluationType}/submit',
+    [EvaluationSubmissionController::class, 'store']
+)->middleware('auth')->name('evaluation.submit');    
 
 Route::get('/search', function () {
     $query = request('q');
